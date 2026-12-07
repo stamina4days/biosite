@@ -11,8 +11,8 @@ A three-page profile about Robyn's martial arts practice, community, and continu
 
 ### Pages
 
-- `index.html` — landing page and training milestones
-- `about.html` — biography and portrait
-- `hobbies.html` — karate, taekwondo, and current training goals
+- `index.html`: landing page and training milestones
+- `about.html`: biography and portrait
+- `hobbies.html`: karate, taekwondo, and current training goals
 
 Open `index.html` in a browser to view the site.

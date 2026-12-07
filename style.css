@@ -1,4 +1,4 @@
-/* Prince Hubbard | November 21, 2026 | Module 7.2 Assignment: bioSite Development and GitHub Pages Deployment */
+/* Prince Hubbard | December 7, 2026 | Module 10 Assignment: bioSite */
 :root {
     color-scheme: light;
     --ink: #171717;
@@ -6,7 +6,7 @@
     --paper: #fffdf8;
     --dojo-red: #a93632;
     --warm-wood: #9a6847;
-    --slate: #68716e;
+    --slate: #5c6461;
     --line: #ded7c9;
     --shadow: 0 12px 32px rgb(23 23 23 / 10%);
     --body-font: Arial, Helvetica, sans-serif;
@@ -223,7 +223,7 @@ figcaption {
 
 .card-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1rem;
 }
 
@@ -252,10 +252,23 @@ figcaption {
     padding-block: 2rem 6rem;
 }
 
+.feature-band--reverse {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+}
+
+.feature-band--reverse .feature-image {
+    order: 2;
+}
+
 .feature-image img {
     width: 100%;
     aspect-ratio: 16 / 10;
     object-fit: cover;
+}
+
+.feature-band--reverse .feature-image img {
+    aspect-ratio: 4 / 3;
+    object-position: center top;
 }
 
 .feature-copy p:not(.eyebrow) {
@@ -296,7 +309,7 @@ figcaption {
     width: 100%;
     aspect-ratio: 4 / 5;
     object-fit: cover;
-    object-position: center 35%;
+    object-position: 20% center;
 }
 
 .prose {
@@ -352,6 +365,11 @@ figcaption {
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
+    object-position: center 38%;
+}
+
+.photo-card-figure img.img-top {
+    object-position: center top;
 }
 
 .photo-card-figure figcaption {
@@ -368,23 +386,26 @@ figcaption {
 }
 
 .next-chapter {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: center;
-    gap: clamp(2rem, 6vw, 4rem);
-    padding-block: 1rem 6rem;
+    max-width: 760px;
+    margin-bottom: 6rem;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border-left: 5px solid var(--dojo-red);
+    background: var(--paper);
 }
 
-.gate-image img {
-    width: 100%;
-    max-height: 540px;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-}
-
-.next-chapter-copy p:not(.eyebrow) {
+.next-chapter p:not(.eyebrow) {
     max-width: 48ch;
     color: #414542;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 .site-footer {
@@ -416,6 +437,12 @@ figcaption {
     text-decoration: underline;
 }
 
+@media (max-width: 1000px) {
+    .card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 @media (max-width: 760px) {
     .site-header {
         align-items: flex-start;
@@ -435,9 +462,13 @@ figcaption {
 
     .hero,
     .feature-band,
-    .bio-layout,
-    .next-chapter {
+    .feature-band--reverse,
+    .bio-layout {
         grid-template-columns: 1fr;
+    }
+
+    .feature-band--reverse .feature-image {
+        order: 0;
     }
 
     .hero {
@@ -461,6 +492,13 @@ figcaption {
 
     .practice-grid {
         gap: 1rem;
+    }
+
+    .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.4rem;
+        padding-block: 1.1rem;
     }
 }
 
